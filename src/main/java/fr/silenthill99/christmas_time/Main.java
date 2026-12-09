@@ -1,9 +1,12 @@
 package fr.silenthill99.christmas_time;
 
 import fr.silenthill99.christmas_time.init.ModBlocks;
+import fr.silenthill99.christmas_time.init.ModEntityType;
 import fr.silenthill99.christmas_time.init.ModItems;
+import fr.silenthill99.christmas_time.init.custom.entities.renderers.SantaClausRenderer;
 import fr.silenthill99.christmas_time.utils.ModCreativeTabs;
 import fr.silenthill99.christmas_time.utils.ModSoundEvents;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -26,6 +29,7 @@ public class Main {
         ModBlocks.BLOCKS.register(bus);
         ModCreativeTabs.TABS.register(bus);
         ModSoundEvents.SOUNDS.register(bus);
+        ModEntityType.ENTITY_TYPE.register(bus);
     }
 
     public void setup(FMLCommonSetupEvent event) {
@@ -33,7 +37,7 @@ public class Main {
     }
 
     public void clientSetup(FMLClientSetupEvent event) {
-
+        EntityRenderers.register(ModEntityType.SANTA_CLAUS.get(), SantaClausRenderer::new);
     }
 
     public void addCreativeTab(BuildCreativeModeTabContentsEvent event) {
@@ -52,6 +56,10 @@ public class Main {
 
         if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.accept(ModItems.BARLEY_SWORD);
+        }
+
+        if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
+            event.accept(ModItems.SANTA_CLAUS_SPAWN_EGG);
         }
     }
 }

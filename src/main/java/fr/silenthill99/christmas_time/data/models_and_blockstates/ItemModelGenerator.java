@@ -23,6 +23,7 @@ public class ItemModelGenerator extends ItemModelProvider {
         cdItem((RecordItem) ModItems.WHEN_CHRISTMAS_COMES_TO_TOWN.get());
         simpleItem(ModItems.BARLEY.get());
         toolItem(ModItems.BARLEY_SWORD.get());
+        withExistingParent(ForgeRegistries.ITEMS.getKey(ModItems.SANTA_CLAUS_SPAWN_EGG.get()).getPath(), mcLoc("item/template_spawn_egg"));
         toolItem(ModItems.BARLEY_PICKAXE.get());
     }
 

@@ -8,6 +8,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.RecordItem;
 import net.minecraft.world.item.SwordItem;
+import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -29,4 +30,7 @@ public class ModItems {
             () -> new SwordItem(ModToolTiers.BARLEY, 3, -3, new Item.Properties()));
     public static final RegistryObject<Item> BARLEY_PICKAXE = ITEMS.register("barley_pickaxe",
             () -> new PickaxeItem(ModToolTiers.BARLEY, 3, 3, new Item.Properties()));
+
+    public static final RegistryObject<ForgeSpawnEggItem> SANTA_CLAUS_SPAWN_EGG = ITEMS.register("santa_claus_spawn_egg",
+            () -> new ForgeSpawnEggItem(ModEntityType.SANTA_CLAUS, 0xff0000, 0xffffff, new Item.Properties()));
 }
